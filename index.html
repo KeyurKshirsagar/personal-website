@@ -42,6 +42,7 @@
     <div class="nav-links" id="navLinks">
       <a href="#home" class="nav-pill">Home</a>
       <a href="#about" class="nav-pill">About</a>
+      <a href="#skills" class="nav-pill">Skills</a>
       <a href="#experience" class="nav-pill">Experience</a>
       <a href="#projects" class="nav-pill">Projects</a>
       <button class="nav-pill nav-pill-cta" id="connectTrigger">Connect</button>
@@ -113,18 +114,70 @@
     <h2 class="section-heading">ABOUT</h2>
     <div class="about-grid">
       <div class="about-bio animate-in-left">
-        <p class="about-para-1">I'm a Computer Engineering student at the University of Waterloo, currently on the hunt for my next internship in software development.</p>
+        <p class="about-para-1">I'm a Computer Engineering student at the University of Waterloo with hands-on experience in test automation, backend engineering, and full-stack development across multiple internships.</p>
         <p class="about-para-2">When I'm not writing code, I'm watching films obsessively and logging them on Letterboxd.</p>
-        <blockquote class="about-quote">IF IT AIN'T BROKE, DON'T FIX IT.</blockquote>
       </div>
       <div class="about-facts animate-in-right">
         <div class="facts-card">
           <h3 class="facts-title">QUICK FACTS</h3>
           <div class="facts-list">
-            <div class="fact-row">🎓  B.ASc Computer Engineering, UWaterloo</div>
+            <div class="fact-row">🎓  B.ASc Computer Engineering, UWaterloo (Expected Apr 2027)</div>
             <div class="fact-row">📍  Waterloo, ON</div>
-            <div class="fact-row">🚀  Seeking: SWE Internship 2025/2026</div>
+            <div class="fact-row">📚  Algorithms · OS · Distributed Computing · Networks · ML</div>
+            <div class="fact-row">🚀  Seeking: SWE Internship Fall 2026</div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- SKILLS -->
+  <section id="skills" class="section section-skills">
+    <h2 class="section-heading">SKILLS</h2>
+    <div class="skills-grid">
+      <div class="skills-category animate-in">
+        <h3 class="skills-category-title">Languages</h3>
+        <div class="skills-tags">
+          <span class="tag">Python</span>
+          <span class="tag">C/C++</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Java</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">Assembly</span>
+          <span class="tag">Verilog</span>
+          <span class="tag">MATLAB</span>
+        </div>
+      </div>
+      <div class="skills-category animate-in">
+        <h3 class="skills-category-title">Frameworks</h3>
+        <div class="skills-tags">
+          <span class="tag">React.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express.js</span>
+          <span class="tag">Flask</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">TensorFlow</span>
+        </div>
+      </div>
+      <div class="skills-category animate-in">
+        <h3 class="skills-category-title">Tools & Databases</h3>
+        <div class="skills-tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Jenkins</span>
+          <span class="tag">Metabase</span>
+          <span class="tag">Azure Pipelines</span>
+          <span class="tag">Vercel</span>
+          <span class="tag">Git</span>
+          <span class="tag">Jira</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span>
         </div>
       </div>
     </div>
@@ -140,16 +193,63 @@
       <div class="timeline-entry animate-in">
         <div class="timeline-dot"></div>
         <div class="timeline-card">
+          <span class="card-company">Plooto Inc</span>
+          <span class="card-role">Test Engineering Intern</span>
+          <span class="card-meta">Jan 2026 – Apr 2026 · Toronto, ON</span>
+          <ul class="card-bullets">
+            <li>Automated classification of 100+ tickets/month by parsing linked git activity and triggering CI/CD pipelines to auto-route no-PR items to staging, reducing manual release review times by 30%</li>
+            <li>Built agentic workflow to pull ticket context and generate JSON test cases; cut test authoring time from 6 hours to under 15 minutes</li>
+            <li>Authored SQL queries to validate backend DB state against client changes, ensuring integrity and compliance across 10+ flows</li>
+            <li>Validated API response integrity across all endpoints by inspecting HTTP payloads and response schemas via Chrome DevTools</li>
+            <li>Performed regression testing across QA environments to validate functional requirements and ensure end-to-end coverage</li>
+          </ul>
+          <div class="card-tags">
+            <span class="tag">CI/CD</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Chrome DevTools</span>
+            <span class="tag">Regression Testing</span>
+            <span class="tag">API Validation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-entry animate-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
           <span class="card-company">First National Financial LP</span>
           <span class="card-role">QA Analyst Intern</span>
           <span class="card-meta">Sept 2024 – April 2025 · Toronto, ON</span>
-          <p class="card-desc">200+ test cases authored across Workflow Management and Merlin platforms — zero production defect escapes.</p>
-          <p class="card-desc">Led QA for 4 production releases end-to-end; slashed access-request approval time from 2–3 days to under 1 day.</p>
+          <ul class="card-bullets">
+            <li>Designed 200+ test cases in Azure DevOps for the Workflow Management System, strengthening coverage of mortgage workflows; executed regression suites in dev/staging environments reducing production defect leakage</li>
+            <li>Built an internal portal for access approvals with event-driven triggers using a Next.js/PostgreSQL stack — cut provisional delays from 3 days to hours; deployed platform firm-wide</li>
+            <li>Tested API endpoints using Swagger/Postman pre/post-deployment, catching schema drift across 4 feature releases</li>
+          </ul>
           <div class="card-tags">
             <span class="tag">Azure DevOps</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">PostgreSQL</span>
             <span class="tag">Postman</span>
             <span class="tag">Swagger</span>
-            <span class="tag">Regression Testing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-entry animate-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="card-company">Waterloop</span>
+          <span class="card-role">Backend Engineer</span>
+          <span class="card-meta">Sep 2024 – Dec 2024 · Waterloo, ON</span>
+          <ul class="card-bullets">
+            <li>Engineered a real-time telemetry pipeline for the University of Waterloo G7 Hyperloop pod, streaming Raspberry Pi sensor data to an Electron dashboard via gRPC and Protocol Buffers</li>
+            <li>Designed protobuf schemas and bidirectional streaming interfaces to deliver low-latency metrics (BMS, IMU, pressure, temperature, system status)</li>
+          </ul>
+          <div class="card-tags">
+            <span class="tag">gRPC</span>
+            <span class="tag">Protocol Buffers</span>
+            <span class="tag">Electron</span>
+            <span class="tag">Raspberry Pi</span>
+            <span class="tag">Telemetry</span>
           </div>
         </div>
       </div>
@@ -160,7 +260,9 @@
           <span class="card-company">CLEAResult</span>
           <span class="card-role">Operations Analyst</span>
           <span class="card-meta">Jan 2024 – April 2024 · Toronto, ON</span>
-          <p class="card-desc">Market research on high-consumption regions, delivering sustainable product solutions with measurable cost reduction.</p>
+          <ul class="card-bullets">
+            <li>Conducted market research on high-consumption regions, delivering sustainable product solutions with measurable cost reduction</li>
+          </ul>
           <div class="card-tags">
             <span class="tag">Excel</span>
             <span class="tag">Genesys Cloud</span>
@@ -172,10 +274,13 @@
       <div class="timeline-entry animate-in">
         <div class="timeline-dot"></div>
         <div class="timeline-card">
-          <span class="card-company">Waterloo Accelerate Program</span>
-          <span class="card-role">Azure & AI Project</span>
+          <span class="card-company">Waterloo Experience Accelerate Program</span>
+          <span class="card-role">Microsoft Azure & AI — Project Member</span>
           <span class="card-meta">May 2023 – Aug 2023 · Waterloo, ON</span>
-          <p class="card-desc">Designed an Azure AI pipeline for fraud/phishing detection — projected 24% reduction in financial fraud targeting older adults.</p>
+          <ul class="card-bullets">
+            <li>Devised pipeline architecture in Azure to combat financial fraud across subscription-based services</li>
+            <li>Projected a 24% reduction in fraud cases by designing an Azure AI solution for spam mail and phishing call/text detection, incorporating real-time anomaly monitoring and streamlined reporting</li>
+          </ul>
           <div class="card-tags">
             <span class="tag">Azure AI</span>
             <span class="tag">Pipeline Design</span>
@@ -196,14 +301,55 @@
 
       <div class="project-card animate-in">
         <div class="project-header">
-          <span class="project-name">Diamond Hands</span>
+          <span class="project-name">StudyScribe</span>
           <span class="project-status status-active"><span class="status-dot"></span>Active</span>
         </div>
         <div class="project-tags">
-          <span class="tag">React.js</span>
-          <span class="tag">Tailwind CSS</span>
+          <span class="tag">Swift</span>
+          <span class="tag">SwiftUI</span>
+          <span class="tag">SwiftData</span>
+          <span class="tag">MVVM</span>
+          <span class="tag">Apple AI</span>
         </div>
-        <p class="project-desc">Stock-tracking web app with transaction recording, watchlists, and portfolio views. Responsive UI with clean state management.</p>
+        <ul class="project-bullets">
+          <li>Engineered a SwiftUI-based iOS app with SwiftData ORM, designing relational data models and persistence layers for scalable note and course management</li>
+          <li>Designed a reactive search pipeline with debounced input handling and asynchronous task execution, improving UI responsiveness and maintaining clean separation of concerns via MVVM</li>
+        </ul>
+        <div class="project-accent-line"></div>
+      </div>
+
+      <div class="project-card animate-in">
+        <div class="project-header">
+          <span class="project-name">TripSync</span>
+          <span class="project-status status-completed">Completed</span>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">JWT</span>
+          <span class="tag">REST APIs</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Developed a scalable RESTful backend using Node.js, Express, and MongoDB, building 25+ API endpoints for tour management, authentication, and booking workflows following MVC architecture</li>
+          <li>Secured APIs with JWT authentication, RBAC middleware, request validation, and structured logging to enforce authorization boundaries and improve debugging</li>
+        </ul>
+        <div class="project-accent-line"></div>
+      </div>
+
+      <div class="project-card animate-in">
+        <div class="project-header">
+          <span class="project-name">RTOS Kernel</span>
+          <span class="project-status status-completed">Completed</span>
+        </div>
+        <div class="project-tags">
+          <span class="tag">C</span>
+          <span class="tag">ARM Cortex-M4</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Designed and implemented a bare-metal RTOS on ARM Cortex-M4 with a preemptive scheduler using the Earliest Deadline First (EDF) algorithm and context switching via PendSV/SysTick interrupt handlers</li>
+          <li>Implemented kernel subsystems for multithreading, task management, and a custom First-Fit memory allocator</li>
+        </ul>
         <div class="project-accent-line"></div>
       </div>
 
@@ -215,7 +361,9 @@
         <div class="project-tags">
           <span class="tag">C++</span>
         </div>
-        <p class="project-desc">NLP tokenizer for large text corpora. Custom hashtable implementation for rapid dictionary lookups.</p>
+        <ul class="project-bullets">
+          <li>Built an NLP tokenizer for large text corpora with custom hashtable implementation for rapid dictionary lookups</li>
+        </ul>
         <div class="project-accent-line"></div>
       </div>
 
@@ -228,7 +376,9 @@
           <span class="tag">Python</span>
           <span class="tag">MySQL</span>
         </div>
-        <p class="project-desc">Airline Management System with relational database backend, flight reservation, and employee/customer management modules.</p>
+        <ul class="project-bullets">
+          <li>Built an Airline Management System with relational database backend, flight reservation, and employee/customer management modules</li>
+        </ul>
         <div class="project-accent-line"></div>
       </div>
 
@@ -237,7 +387,7 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <p>Keyur Kshirsagar © 2025</p>
+    <p>Keyur Kshirsagar © 2026</p>
   </footer>
 
   </main>
