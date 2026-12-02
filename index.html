@@ -1,446 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e1e1c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Keyur Kshirsagar — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081719">
+  <meta name="description" content="Keyur Kshirsagar’s software engineering experience and projects. Computer Engineering at Waterloo, graduating April 2027.">
+  <title>Keyur Kshirsagar — Software Engineering</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-
-  <canvas id="bg-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;"></canvas>
-
-  <!-- Scroll progress bar -->
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- Noise + scan-line overlay -->
-  <div class="noise-overlay">
-    <svg width="100%" height="100%">
-      <filter id="noiseFilter">
-        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#noiseFilter)" />
-    </svg>
-  </div>
-
-  <!-- Navigation -->
-  <nav class="nav">
-    <a href="#home" class="nav-monogram">
-      <!-- Place your photo at assets/profile.jpg -->
-      <img src="./assets/profile.jpg" alt="Keyur" class="nav-avatar" />
-    </a>
-    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="navLinks">
-      <a href="#home" class="nav-pill">Home</a>
-      <a href="#about" class="nav-pill">About</a>
-      <a href="#skills" class="nav-pill">Skills</a>
-      <a href="#experience" class="nav-pill">Experience</a>
-      <a href="#projects" class="nav-pill">Projects</a>
-      <button class="nav-pill nav-pill-cta" id="connectTrigger">Connect</button>
-    </div>
-  </nav>
-
-  <!-- Floating Social Buttons -->
-  <div class="social-float" id="socialFloat">
-    <a href="https://www.linkedin.com/in/kkshirsa/" target="_blank" rel="noopener" class="social-btn" data-tooltip="LinkedIn">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-        <rect x="2" y="9" width="4" height="12"/>
-        <circle cx="4" cy="4" r="2"/>
-      </svg>
-    </a>
-    <a href="https://github.com/keyurkshirsagar" target="_blank" rel="noopener" class="social-btn" data-tooltip="GitHub">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-      </svg>
-    </a>
-    <a href="https://letterboxd.com/KshirsagarKeyur/" target="_blank" rel="noopener" class="social-btn" data-tooltip="Letterboxd">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="2"/>
-        <rect x="5" y="6" width="3" height="12" rx="1"/>
-        <rect x="10.5" y="6" width="3" height="12" rx="1"/>
-        <rect x="16" y="6" width="3" height="12" rx="1"/>
-      </svg>
-    </a>
-    <a href="mailto:kkshirsa@uwaterloo.ca" class="social-btn" data-tooltip="Email">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-      </svg>
-    </a>
-  </div>
-
-  <main class="main-container">
-
-  <!-- HOME -->
-  <section id="home" class="section section-home">
-    <div class="home-content">
-      <div class="home-text">
-        <div class="home-name">
-          <span class="home-first reveal-up">Keyur</span>
-          <span class="home-last reveal-up">Kshirsagar.</span>
+<body id="home">
+  <a class="skip" href="#hero">Skip to content</a>
+  <header class="opening">
+    <div class="hero-atmosphere" aria-hidden="true"><div class="light"></div><canvas class="print-field"></canvas></div>
+    <nav class="wrap top-nav" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Keyur Kshirsagar, home">KK<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-menu">Menu</button>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a class="resume-link" href="/Keyur-Kshirsagar-Resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
+    </nav>
+    <dialog id="mobile-menu" aria-label="Navigation">
+      <button type="button" autofocus>Close</button>
+      <nav aria-label="Mobile navigation">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="/Keyur-Kshirsagar-Resume.pdf">Résumé ↗</a>
+      </nav>
+    </dialog>
+    <div class="hero wrap" id="hero">
+      <div class="introduction">
+        <h1 aria-label="Keyur Kshirsagar.">
+          <span class="line"><span>KEYUR</span></span>
+          <span class="line"><span>KSHIRSAGAR.</span></span>
+        </h1>
+        <div class="byline">
+          <p>SWE @TD Bank · Computer Engineering @ University of Waterloo</p>
         </div>
-        <div class="home-info">
-          <p class="home-subtitle reveal-up">Computer Engineering @ University of Waterloo</p>
-          <p class="home-tagline reveal-up">Software Developer · Film Enthusiast</p>
-        </div>
+        <nav class="socials" aria-label="Contact and profile links">
+          <a href="mailto:kkshirsa@uwaterloo.ca">Email</a>
+          <a href="https://github.com/KeyurKshirsagar">GitHub</a>
+          <a href="https://www.linkedin.com/in/kkshirsa/">LinkedIn</a>
+          <a href="https://letterboxd.com/KshirsagarKeyur/">Letterboxd</a>
+          <a href="https://beliapp.co/profile/keyurkshirsagar">Beli</a>
+        </nav>
       </div>
-      <div class="home-image reveal-up">
-        <div class="home-image-frame">
-          <img src="/skydiving.jpg" alt="Keyur Kshirsagar skydiving" />
-        </div>
-        <p class="home-image-caption">Acceleration due to gravity</p>
+      <div class="photo">
+        <img src="/skydiving.jpg" width="1024" height="896" fetchpriority="high" alt="Keyur tandem skydiving against a blue sky, with the sun behind him and the city along the tilted horizon.">
       </div>
     </div>
-    <div class="scroll-indicator reveal-up">
-      <span>scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <hr class="section-rule" />
-
-  <!-- ABOUT -->
-  <section id="about" class="section section-about">
-    <h2 class="section-heading">ABOUT</h2>
-    <div class="about-grid">
-      <div class="about-bio animate-in-left">
-        <p class="about-para-1">I'm a Computer Engineering student at the University of Waterloo with hands-on experience in test automation, backend engineering, and full-stack development across multiple internships.</p>
-        <p class="about-para-2">When I'm not writing code, I'm watching films obsessively and logging them on Letterboxd.</p>
-      </div>
-      <div class="about-facts animate-in-right">
-        <div class="facts-card">
-          <h3 class="facts-title">QUICK FACTS</h3>
-          <div class="facts-list">
-            <div class="fact-row">🎓  B.ASc Computer Engineering, UWaterloo (Expected Apr 2027)</div>
-            <div class="fact-row">📍  Waterloo, ON</div>
-            <div class="fact-row">📚  Algorithms · OS · Distributed Computing · Networks · ML</div>
-            <div class="fact-row">🚀  Seeking: SWE Internship Fall 2026</div>
+  </header>
+  <main class="wrap">
+    <section id="work" aria-labelledby="work-title">
+      <header class="section-header">
+        <h2 id="work-title">Work</h2>
+        <p>Internship experience in Software Development, Test automation, and real-time telemetry.</p>
+      </header>
+      <div class="work-list">
+        <details class="work-row">
+          <summary>
+            <img class="company-logo" src="/logos/td.png" width="40" height="40" alt="TD Bank Group logo">
+            <div class="work-heading"><h3>TD Bank Group</h3><p>Software Engineering Intern</p></div>
+            <p class="work-summary">User-access reporting and Python automation for TD’s Wealth Post Trading Settlement team.</p>
+            <p class="work-date">Sep 2026 – Present</p>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="work-detail">
+            <ul>
+              <li>Developing User Access Reporting software for TD’s Wealth Post Trading Settlement team, supporting access governance across backend systems involved in trade settlement, regulatory reporting, and CDS/DTC integrations.</li>
+              <li>Built a Python/Pandas automation pipeline to transform and validate user-access data, standardizing RACF and Company IDs for downstream access-control workflows.</li>
+            </ul>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="section-rule" />
-
-  <!-- SKILLS -->
-  <section id="skills" class="section section-skills">
-    <h2 class="section-heading">SKILLS</h2>
-    <div class="skills-grid">
-      <div class="skills-category animate-in">
-        <h3 class="skills-category-title">Languages</h3>
-        <div class="skills-tags">
-          <span class="tag">Python</span>
-          <span class="tag">C/C++</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Java</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">HTML/CSS</span>
-          <span class="tag">Assembly</span>
-          <span class="tag">Verilog</span>
-          <span class="tag">MATLAB</span>
-        </div>
-      </div>
-      <div class="skills-category animate-in">
-        <h3 class="skills-category-title">Frameworks</h3>
-        <div class="skills-tags">
-          <span class="tag">React.js</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">Express.js</span>
-          <span class="tag">Flask</span>
-          <span class="tag">Pandas</span>
-          <span class="tag">NumPy</span>
-          <span class="tag">Matplotlib</span>
-          <span class="tag">TensorFlow</span>
-        </div>
-      </div>
-      <div class="skills-category animate-in">
-        <h3 class="skills-category-title">Tools & Databases</h3>
-        <div class="skills-tags">
-          <span class="tag">Docker</span>
-          <span class="tag">Kubernetes</span>
-          <span class="tag">Jenkins</span>
-          <span class="tag">Metabase</span>
-          <span class="tag">Azure Pipelines</span>
-          <span class="tag">Vercel</span>
-          <span class="tag">Git</span>
-          <span class="tag">Jira</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">MongoDB</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="section-rule" />
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="section section-experience">
-    <h2 class="section-heading">EXPERIENCE</h2>
-    <div class="timeline">
-
-      <div class="timeline-entry animate-in">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="card-company">Plooto Inc</span>
-          <span class="card-role">Test Engineering Intern</span>
-          <span class="card-meta">Jan 2026 – Apr 2026 · Toronto, ON</span>
-          <ul class="card-bullets">
-            <li>Automated classification of 100+ tickets/month by parsing linked git activity and triggering CI/CD pipelines to auto-route no-PR items to staging, reducing manual release review times by 30%</li>
-            <li>Built agentic workflow to pull ticket context and generate JSON test cases; cut test authoring time from 6 hours to under 15 minutes</li>
-            <li>Authored SQL queries to validate backend DB state against client changes, ensuring integrity and compliance across 10+ flows</li>
-            <li>Validated API response integrity across all endpoints by inspecting HTTP payloads and response schemas via Chrome DevTools</li>
-            <li>Performed regression testing across QA environments to validate functional requirements and ensure end-to-end coverage</li>
-          </ul>
-          <div class="card-tags">
-            <span class="tag">CI/CD</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Chrome DevTools</span>
-            <span class="tag">Regression Testing</span>
-            <span class="tag">API Validation</span>
+        </details>
+        <details class="work-row">
+          <summary>
+            <img class="company-logo" src="/logos/plooto.png" width="40" height="40" alt="Plooto logo">
+            <div class="work-heading"><h3>Plooto Inc.</h3><p>Test Engineering Intern</p></div>
+            <p class="work-summary">Release automation and AI-assisted test case generation for engineering teams.</p>
+            <p class="work-date">Jan – Apr 2026</p>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="work-detail">
+            <ul>
+              <li>Automated classification of 100+ tickets per month by parsing linked Git activity and triggering CI/CD pipelines to route tickets without pull requests to staging, reducing manual release review time by 30%.</li>
+              <li>Built an agentic workflow that retrieves ticket context and generates JSON test cases, reducing authoring time from six hours to under 15 minutes.</li>
+              <li>Used SQL to validate backend database state against client-side changes across 10+ flows.</li>
+              <li>Validated API payloads and response schemas using Chrome DevTools and ran regression tests across QA environments.</li>
+            </ul>
           </div>
-        </div>
-      </div>
-
-      <div class="timeline-entry animate-in">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="card-company">First National Financial LP</span>
-          <span class="card-role">QA Analyst Intern</span>
-          <span class="card-meta">Sept 2024 – April 2025 · Toronto, ON</span>
-          <ul class="card-bullets">
-            <li>Designed 200+ test cases in Azure DevOps for the Workflow Management System, strengthening coverage of mortgage workflows; executed regression suites in dev/staging environments reducing production defect leakage</li>
-            <li>Built an internal portal for access approvals with event-driven triggers using a Next.js/PostgreSQL stack — cut provisional delays from 3 days to hours; deployed platform firm-wide</li>
-            <li>Tested API endpoints using Swagger/Postman pre/post-deployment, catching schema drift across 4 feature releases</li>
-          </ul>
-          <div class="card-tags">
-            <span class="tag">Azure DevOps</span>
-            <span class="tag">Next.js</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Postman</span>
-            <span class="tag">Swagger</span>
+        </details>
+        <details class="work-row">
+          <summary>
+            <img class="company-logo" src="/logos/first-national.svg" width="40" height="40" alt="First National Financial logo">
+            <div class="work-heading"><h3>First National Financial LP</h3><p>QA Analyst Intern</p></div>
+            <p class="work-summary">Mortgage workflow testing and an internal portal for access approvals.</p>
+            <p class="work-date">Sep 2024 – Apr 2025</p>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="work-detail">
+            <ul>
+              <li>Designed 200+ Azure DevOps test cases for mortgage workflows and ran regression suites in development and staging.</li>
+              <li>Built a Next.js and PostgreSQL portal for access approvals with event-driven triggers. The firm-wide rollout reduced provisioning delays from three days to hours and provided an audit trail.</li>
+            </ul>
           </div>
-        </div>
-      </div>
-
-      <div class="timeline-entry animate-in">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="card-company">Waterloop</span>
-          <span class="card-role">Backend Engineer</span>
-          <span class="card-meta">Sep 2024 – Dec 2024 · Waterloo, ON</span>
-          <ul class="card-bullets">
-            <li>Engineered a real-time telemetry pipeline for the University of Waterloo G7 Hyperloop pod, streaming Raspberry Pi sensor data to an Electron dashboard via gRPC and Protocol Buffers</li>
-            <li>Designed protobuf schemas and bidirectional streaming interfaces to deliver low-latency metrics (BMS, IMU, pressure, temperature, system status)</li>
-          </ul>
-          <div class="card-tags">
-            <span class="tag">gRPC</span>
-            <span class="tag">Protocol Buffers</span>
-            <span class="tag">Electron</span>
-            <span class="tag">Raspberry Pi</span>
-            <span class="tag">Telemetry</span>
+        </details>
+        <details class="work-row">
+          <summary>
+            <img class="company-logo" src="/logos/waterloop.png" width="40" height="40" alt="Waterloop logo">
+            <div class="work-heading"><h3>Waterloop</h3><p>Backend Engineer</p></div>
+            <p class="work-summary">Real-time sensor telemetry for Waterloo’s G7 Hyperloop pod.</p>
+            <p class="work-date">Sep – Dec 2024</p>
+            <span class="work-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="work-detail">
+            <ul>
+              <li>Built a real-time telemetry pipeline that streamed Raspberry Pi sensor data from Waterloo’s G7 Hyperloop pod to an Electron dashboard using gRPC and Protocol Buffers.</li>
+              <li>Designed protobuf schemas and bidirectional streaming interfaces for battery management, IMU, pressure, temperature, and system status data.</li>
+            </ul>
           </div>
-        </div>
+        </details>
       </div>
-
-      <div class="timeline-entry animate-in">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="card-company">CLEAResult</span>
-          <span class="card-role">Operations Analyst</span>
-          <span class="card-meta">Jan 2024 – April 2024 · Toronto, ON</span>
-          <ul class="card-bullets">
-            <li>Conducted market research on high-consumption regions, delivering sustainable product solutions with measurable cost reduction</li>
-          </ul>
-          <div class="card-tags">
-            <span class="tag">Excel</span>
-            <span class="tag">Genesys Cloud</span>
-            <span class="tag">Data Analysis</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-entry animate-in">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <span class="card-company">Waterloo Experience Accelerate Program</span>
-          <span class="card-role">Microsoft Azure & AI — Project Member</span>
-          <span class="card-meta">May 2023 – Aug 2023 · Waterloo, ON</span>
-          <ul class="card-bullets">
-            <li>Devised pipeline architecture in Azure to combat financial fraud across subscription-based services</li>
-            <li>Projected a 24% reduction in fraud cases by designing an Azure AI solution for spam mail and phishing call/text detection, incorporating real-time anomaly monitoring and streamlined reporting</li>
-          </ul>
-          <div class="card-tags">
-            <span class="tag">Azure AI</span>
-            <span class="tag">Pipeline Design</span>
-            <span class="tag">Anomaly Detection</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="section-rule" />
-
-  <!-- PROJECTS -->
-  <section id="projects" class="section section-projects">
-    <h2 class="section-heading">PROJECTS</h2>
-    <div class="projects-grid">
-
-      <div class="project-card animate-in">
-        <div class="project-header">
-          <span class="project-name">StudyScribe</span>
-          <span class="project-status status-active"><span class="status-dot"></span>Active</span>
-        </div>
-        <div class="project-tags">
-          <span class="tag">Swift</span>
-          <span class="tag">SwiftUI</span>
-          <span class="tag">SwiftData</span>
-          <span class="tag">MVVM</span>
-          <span class="tag">Apple AI</span>
-        </div>
-        <ul class="project-bullets">
-          <li>Engineered a SwiftUI-based iOS app with SwiftData ORM, designing relational data models and persistence layers for scalable note and course management</li>
-          <li>Designed a reactive search pipeline with debounced input handling and asynchronous task execution, improving UI responsiveness and maintaining clean separation of concerns via MVVM</li>
-        </ul>
-        <div class="project-accent-line"></div>
-      </div>
-
-      <div class="project-card animate-in">
-        <div class="project-header">
-          <span class="project-name">TripSync</span>
-          <span class="project-status status-completed">Completed</span>
-        </div>
-        <div class="project-tags">
-          <span class="tag">Node.js</span>
-          <span class="tag">Express</span>
-          <span class="tag">MongoDB</span>
-          <span class="tag">JWT</span>
-          <span class="tag">REST APIs</span>
-        </div>
-        <ul class="project-bullets">
-          <li>Developed a scalable RESTful backend using Node.js, Express, and MongoDB, building 25+ API endpoints for tour management, authentication, and booking workflows following MVC architecture</li>
-          <li>Secured APIs with JWT authentication, RBAC middleware, request validation, and structured logging to enforce authorization boundaries and improve debugging</li>
-        </ul>
-        <div class="project-accent-line"></div>
-      </div>
-
-      <div class="project-card animate-in">
-        <div class="project-header">
-          <span class="project-name">RTOS Kernel</span>
-          <span class="project-status status-completed">Completed</span>
-        </div>
-        <div class="project-tags">
-          <span class="tag">C</span>
-          <span class="tag">ARM Cortex-M4</span>
-        </div>
-        <ul class="project-bullets">
-          <li>Designed and implemented a bare-metal RTOS on ARM Cortex-M4 with a preemptive scheduler using the Earliest Deadline First (EDF) algorithm and context switching via PendSV/SysTick interrupt handlers</li>
-          <li>Implemented kernel subsystems for multithreading, task management, and a custom First-Fit memory allocator</li>
-        </ul>
-        <div class="project-accent-line"></div>
-      </div>
-
-      <div class="project-card animate-in">
-        <div class="project-header">
-          <span class="project-name">Tokenizer</span>
-          <span class="project-status status-completed">Completed</span>
-        </div>
-        <div class="project-tags">
-          <span class="tag">C++</span>
-        </div>
-        <ul class="project-bullets">
-          <li>Built an NLP tokenizer for large text corpora with custom hashtable implementation for rapid dictionary lookups</li>
-        </ul>
-        <div class="project-accent-line"></div>
-      </div>
-
-      <div class="project-card animate-in">
-        <div class="project-header">
-          <span class="project-name">Air Fly</span>
-          <span class="project-status status-completed">Completed</span>
-        </div>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">MySQL</span>
-        </div>
-        <ul class="project-bullets">
-          <li>Built an Airline Management System with relational database backend, flight reservation, and employee/customer management modules</li>
-        </ul>
-        <div class="project-accent-line"></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <p>Keyur Kshirsagar © 2026</p>
-  </footer>
-
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <header class="section-header">
+        <h2 id="projects-title">Projects</h2>
+        <p>Things I’ve built across iOS, backend APIs, and embedded systems.</p>
+      </header>
+      <ul class="projects">
+        <li><a href="https://github.com/KeyurKshirsagar/StudyScribe">StudyScribe</a><p>Built a SwiftUI iOS app for managing courses and notes, using SwiftData to model and persist the relationships between them. Implemented debounced, asynchronous search in an MVVM architecture so the interface stays responsive while users type.</p></li>
+        <li><strong>RTOS Kernel</strong><p>Implemented a bare-metal RTOS in C for ARM Cortex-M4 with preemptive earliest-deadline-first scheduling and context switching via PendSV and SysTick. Built multithreading, task management, and a custom first-fit memory allocator.</p></li>
+        <li><a href="https://github.com/KeyurKshirsagar/TripSync">TripSync</a><p>Built a REST API with 25+ endpoints for tour management, authentication, and bookings using Node.js, Express, and MongoDB. Used MVC architecture, JWT authentication, role-based access control, request validation, and structured logging.</p></li>
+        <li><strong>Tokenizer</strong><p>Built a C++ tokenizer for large text corpora with a custom hash table for fast dictionary lookups.</p></li>
+        <li><a href="https://github.com/KeyurKshirsagar/Airline-Management-System">AirFly</a><p>Built an airline management system in Python and MySQL for booking flights and managing customer and employee records.</p></li>
+      </ul>
+    </section>
   </main>
-
-  <!-- CONNECT overlay -->
-  <div class="connect-overlay" id="connectOverlay">
-    <button class="connect-close" id="connectClose">&times;</button>
-    <div class="connect-overlay-content" id="connectContent">
-      <h3 class="connect-heading">LET'S CONNECT!</h3>
-      <div class="connect-rule"></div>
-      <div class="connect-icons">
-        <a href="https://www.linkedin.com/in/kkshirsa/" target="_blank" rel="noopener" class="connect-icon-block">
-          <div class="connect-icon-circle">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-              <rect x="2" y="9" width="4" height="12"/>
-              <circle cx="4" cy="4" r="2"/>
-            </svg>
-          </div>
-          <span class="connect-platform">LinkedIn</span>
-        </a>
-        <a href="https://github.com/keyurkshirsagar" target="_blank" rel="noopener" class="connect-icon-block">
-          <div class="connect-icon-circle">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-            </svg>
-          </div>
-          <span class="connect-platform">GitHub</span>
-        </a>
-        <a href="https://letterboxd.com/KshirsagarKeyur/" target="_blank" rel="noopener" class="connect-icon-block">
-          <div class="connect-icon-circle">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="2"/>
-              <rect x="5" y="6" width="3" height="12" rx="1"/>
-              <rect x="10.5" y="6" width="3" height="12" rx="1"/>
-              <rect x="16" y="6" width="3" height="12" rx="1"/>
-            </svg>
-          </div>
-          <span class="connect-platform">Letterboxd</span>
-        </a>
-        <a href="mailto:kkshirsa@uwaterloo.ca" class="connect-icon-block">
-          <div class="connect-icon-circle">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-          </div>
-          <span class="connect-platform">Email</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <script type="module" src="/main.js"></script>
 </body>
 </html>

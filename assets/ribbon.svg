@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none">
+  <defs>
+    <filter id="soft" x="-25%" y="-50%" width="150%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency=".007 .012" numOctaves="3" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="48" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <path id="sweep" d="M-200 730 C260 840 380 70 820 275 S1310 680 1830 115"/>
+  </defs>
+  <g fill="none" filter="url(#soft)">
+    <use href="#sweep" stroke="#103438" stroke-width="280"/>
+    <use href="#sweep" stroke="#527477" stroke-width="155"/>
+    <use href="#sweep" stroke="#AFC4C1" stroke-width="70"/>
+  </g>
+</svg>

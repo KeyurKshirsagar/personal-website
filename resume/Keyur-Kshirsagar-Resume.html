@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Keyur Kshirsagar — Software Engineering Résumé</title>
+<style>
+  /* Print on US Letter at 100%, with browser headers and footers disabled. */
+  @page { size: letter; margin: .57in .60in; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 7.3in; color: #172126; font: 11pt/1.30 Arial, Helvetica, sans-serif; }
+  h1, h2, h3, p, ul { margin: 0; }
+  h1 { font-size: 25pt; letter-spacing: -.8pt; line-height: 1.12; }
+  header p { margin-top: 4pt; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 1.5pt; }
+  section { margin-top: 10pt; }
+  h2 { margin-bottom: 5pt; font-size: 12.5pt; line-height: 1.2; padding-bottom: 2pt; border-bottom: .65pt solid #87959b; }
+  article + article { margin-top: 6pt; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10pt; }
+  h3, .row p { font-size: 11pt; }
+  .role, .stack { font-weight: normal; }
+  .date { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  ul { padding-left: 13pt; }
+  li { padding-left: 1pt; margin-top: 1.5pt; }
+  @media screen { body { padding-block: 2rem; width: min(7.3in, calc(100% - 2rem)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Keyur Kshirsagar</h1>
+  <p><a href="tel:+12266984351">226-698-4351</a> · <a href="mailto:kkshirsa@uwaterloo.ca">kkshirsa@uwaterloo.ca</a> · <a href="https://www.linkedin.com/in/kkshirsa">LinkedIn</a> · <a href="https://github.com/KeyurKshirsagar">GitHub</a> · <a href="https://keyurk.me">keyurk.me</a></p>
+</header>
+<section>
+  <h2>Experience</h2>
+  <article>
+    <div class="row"><h3>TD Bank Group <span class="role">· Software Engineering Intern</span></h3><p class="date">Sept 2026 – Present</p></div>
+    <ul>
+      <li>Develop User Access Reporting software for Wealth Post Trading Settlement to audit access across settlement, regulatory reporting, and CDS/DTC systems.</li>
+      <li>Built a Python and pandas pipeline to validate user-access data and standardize RACF and Company IDs for downstream access reviews.</li>
+    </ul>
+  </article>
+  <article>
+    <div class="row"><h3>Plooto Inc <span class="role">· Test Engineering Intern</span></h3><p class="date">Jan 2026 – Apr 2026</p></div>
+    <ul>
+      <li>Classified 100+ tickets per month using linked Git activity and CI/CD rules to route tickets without pull requests to staging, reducing manual release review time by 30%.</li>
+      <li>Built a workflow that generated JSON test cases from ticket context, cutting authoring time from six hours to under 15 minutes.</li>
+      <li>Wrote SQL queries to validate database state against client-side changes across 10+ flows.</li>
+    </ul>
+  </article>
+  <article>
+    <div class="row"><h3>First National Financial LP <span class="role">· QA Analyst Intern</span></h3><p class="date">Sept 2024 – Apr 2025</p></div>
+    <ul>
+      <li>Built a firm-wide access-approval portal with Next.js and PostgreSQL, cutting provisioning delays from three days to hours and preserving an audit trail for approvals.</li>
+      <li>Designed 200+ Azure DevOps test cases for mortgage workflows and ran regression suites in development and staging.</li>
+    </ul>
+  </article>
+  <article>
+    <div class="row"><h3>Waterloop <span class="role">· Backend Engineer</span></h3><p class="date">Sept 2024 – Dec 2024</p></div>
+    <ul><li>Streamed live G7 Hyperloop sensor data from a Raspberry Pi to an Electron dashboard using bidirectional gRPC streams and Protocol Buffers.</li></ul>
+  </article>
+</section>
+<section>
+  <h2>Projects</h2>
+  <article>
+    <h3><a href="https://github.com/KeyurKshirsagar/StudyScribe">StudyScribe</a> <span class="stack">· SwiftUI, SwiftData</span></h3>
+    <ul><li>Built an iOS app that persists courses and their notes in SwiftData and debounces asynchronous searches so the interface stays responsive while students type.</li></ul>
+  </article>
+  <article>
+    <h3><a href="https://github.com/KeyurKshirsagar/TripSync">TripSync</a> <span class="stack">· Node.js, Express, MongoDB</span></h3>
+    <ul><li>Implemented 25+ REST endpoints for tour management, authentication, and bookings, with JWT authentication and role-based access control.</li></ul>
+  </article>
+  <article>
+    <h3>RTOS Kernel Design <span class="stack">· C, ARM Cortex-M4</span></h3>
+    <ul><li>Built a bare-metal kernel with preemptive earliest-deadline-first scheduling, PendSV/SysTick context switching, and a first-fit memory allocator.</li></ul>
+  </article>
+</section>
+<section>
+  <h2>Education</h2>
+  <div class="row"><h3>University of Waterloo</h3><p class="date">Expected April 2027</p></div>
+  <p>Honours BASc in Computer Engineering</p>
+</section>
+<section>
+  <h2>Technical Skills</h2>
+  <p><b>Languages</b> · Python, Java, C/C++, SQL, Swift, JavaScript</p>
+  <p><b>Backend and data</b> · Node.js, PostgreSQL, MongoDB, gRPC, pandas</p>
+</section>
+</body>
+</html>
